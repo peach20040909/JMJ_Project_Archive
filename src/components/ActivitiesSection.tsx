@@ -1,15 +1,16 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { Award, Trophy, BadgeCheck, ArrowUpRight, ChevronRight, BriefcaseBusiness, Search, X, Github, ExternalLink } from 'lucide-react';
-import { activities as initialActivities, PortfolioActivity } from '../data/activities';
+import { Award, Trophy, BadgeCheck, ArrowUpRight, ChevronRight, BriefcaseBusiness, GraduationCap, Search, X, Github, ExternalLink } from 'lucide-react';
+import { activities as initialActivities, activityKinds, PortfolioActivity } from '../data/activities';
 
 const outcomeStyles = {
   수상: 'bg-amber-50 text-amber-900 border-amber-200',
+  장학: 'bg-violet-50 text-violet-900 border-violet-200',
   선발: 'bg-emerald-50 text-emerald-900 border-emerald-200',
   진출: 'bg-indigo-50 text-indigo-900 border-indigo-200',
   참여: 'bg-zinc-100 text-zinc-700 border-zinc-200',
   실무: 'bg-sky-50 text-sky-900 border-sky-200',
 };
-const kinds = ['전체', '실무', '수상', '선발', '진출', '참여'] as const;
+const kinds = ['전체', ...activityKinds] as const;
 const activityOrder = new Map([
   ['hackathon', 0],
   ['ai-literacy', 1],
@@ -79,7 +80,7 @@ export function ActivitiesSection({ items = initialActivities, awardsOnly = fals
       {visible.length === 0 && <p className="rounded-xl border border-dashed border-zinc-300 p-6 text-sm text-zinc-600">{awardsOnly ? '아직 등록된 수상 이력이 없습니다.' : items.length === 0 ? '등록된 활동이 없습니다. 새 활동을 추가해 주세요.' : '검색 조건에 맞는 활동이 없습니다.'}</p>}
       <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-2">
         {visible.map(activity => {
-          const Icon = activity.kind === '수상' ? Trophy : activity.kind === '선발' ? BadgeCheck : activity.kind === '실무' ? BriefcaseBusiness : ArrowUpRight;
+          const Icon = activity.kind === '수상' ? Trophy : activity.kind === '장학' ? GraduationCap : activity.kind === '선발' ? BadgeCheck : activity.kind === '실무' ? BriefcaseBusiness : ArrowUpRight;
           return (
             <article key={activity.id} className="flex h-80 min-w-0 break-inside-avoid flex-col rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 print:h-auto print:shadow-none">
               <div className="mb-2 flex h-11 shrink-0 items-center justify-between gap-2">

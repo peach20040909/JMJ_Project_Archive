@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
-import { PortfolioActivity } from '../data/activities';
+import { activityKinds, PortfolioActivity } from '../data/activities';
 import { ActivitiesSection } from './ActivitiesSection';
 
 interface Props {
@@ -40,7 +40,7 @@ export function ActivitiesManager({ items, onChange }: Props) {
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-medium">공모전·활동명 <span className="text-zinc-500">(필수)</span><input ref={titleInput} required maxLength={150} value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} className={inputClass} /></label>
             <label className="text-sm font-medium">작품명·부제<input value={draft.subtitle ?? ''} onChange={e => setDraft({ ...draft, subtitle: e.target.value })} className={inputClass} /></label>
-            <label className="text-sm font-medium">결과 분류<select value={draft.kind} onChange={e => setDraft({ ...draft, kind: e.target.value as PortfolioActivity['kind'] })} className={inputClass}>{(['수상', '선발', '진출', '참여', '실무'] as const).map(kind => <option key={kind}>{kind}</option>)}</select></label>
+            <label className="text-sm font-medium">결과 분류<select value={draft.kind} onChange={e => setDraft({ ...draft, kind: e.target.value as PortfolioActivity['kind'] })} className={inputClass}>{activityKinds.map(kind => <option key={kind}>{kind}</option>)}</select></label>
             <label className="text-sm font-medium">결과·수상명 <span className="text-zinc-500">(필수)</span><input required maxLength={100} value={draft.outcome} onChange={e => setDraft({ ...draft, outcome: e.target.value })} className={inputClass} /></label>
             <label className="text-sm font-medium">기간<input value={draft.period ?? ''} onChange={e => setDraft({ ...draft, period: e.target.value })} className={inputClass} placeholder="예: 2026.03 ~ 현재" /></label>
             <label className="text-sm font-medium">담당 역할<input value={draft.role ?? ''} onChange={e => setDraft({ ...draft, role: e.target.value })} className={inputClass} /></label>

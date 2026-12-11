@@ -40,7 +40,11 @@ test('academy experience distinguishes future end date and military leave withou
 test('search and classification combine and find role, keywords and details', () => {
   assert.deepEqual(filterActivities(activities, '실무', 'codex').map(item => item.id), ['j-english-ax']);
   assert.equal(filterActivities(activities, '수상', '').length, 3);
-  assert.deepEqual(filterActivities(activities, '선발', 'KT&G'), [scholarshipActivity]);
+  assert.deepEqual(filterActivities(activities, '장학', 'KT&G'), [scholarshipActivity]);
+  assert.deepEqual(filterActivities(activities, '선발', 'KT&G'), []);
+  assert.deepEqual(filterActivities(activities, '수상', 'KT&G'), []);
+  const [recategorizedScholarship] = upgradeActivities([{ ...scholarshipActivity, kind: '선발' }], 9);
+  assert.equal(recategorizedScholarship.kind, '장학');
   const scholarship = renderToStaticMarkup(<ActivitiesSection items={upgradeActivities([], 7)} />);
   for (const label of ['장학 활동', '2026.09.16 선발', '300만 원', '4.50/4.50']) assert.ok(scholarship.includes(label), label);
   assert.doesNotMatch(scholarship, /1,030|원금잔액|대출|상환|B형/);

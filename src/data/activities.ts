@@ -1,9 +1,11 @@
+export const activityKinds = ['실무', '수상', '장학', '선발', '진출', '참여'] as const;
+
 export interface PortfolioActivity {
   id: string;
   title: string;
   subtitle?: string;
   summary?: string;
-  kind: '수상' | '선발' | '진출' | '참여' | '실무';
+  kind: typeof activityKinds[number];
   outcome: string;
   stages: string[];
   note?: string;
@@ -15,13 +17,13 @@ export interface PortfolioActivity {
   demoUrl?: string;
 }
 
-export const ACTIVITIES_VERSION = 9;
+export const ACTIVITIES_VERSION = 10;
 
 export const scholarshipActivity: PortfolioActivity = {
   "id": "ktng-scholarship-2026",
   "title": "장학 활동",
   "subtitle": "KT&G장학재단 2026 대학 상상장학사업",
-  "kind": "선발",
+  "kind": "장학",
   "outcome": "장학생 선발",
   "summary": "직전 학기 평점 4.50/4.50을 기록하고 KT&G장학재단 2026 대학 상상장학사업 장학생으로 선발됐습니다.",
   "period": "2026.09.16 선발",
@@ -59,6 +61,7 @@ export function upgradeActivities(items: PortfolioActivity[], version = 0): Port
       const mentionsLoans = /대출|상환|B형/;
       return {
         ...saved,
+        kind: scholarshipActivity.kind,
         summary: mentionsLoans.test(saved.summary ?? '') ? scholarshipActivity.summary : saved.summary,
         note: mentionsLoans.test(saved.note ?? '') ? scholarshipActivity.note : saved.note,
       };
