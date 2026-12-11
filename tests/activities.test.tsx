@@ -4,15 +4,15 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ActivitiesSection, filterActivities } from '../src/components/ActivitiesSection';
-import { activities, academyExperience, upgradeActivities, ACTIVITIES_VERSION } from '../src/data/activities';
+import { activities, academyExperience, scholarshipActivity, upgradeActivities, ACTIVITIES_VERSION } from '../src/data/activities';
 
 test('activities preserve selection stages and awards without prize amounts', () => {
-  assert.equal(activities.length, 7);
+  assert.equal(activities.length, 8);
   const html = renderToStaticMarkup(<ActivitiesSection />);
   for (const label of ['공모전·대외활동', '본선 진출 후 탈락', '최종 합격', '우수상', '은상', '한국도로공사 AI 활용 공모전', '1차 심사 탈락']) {
     assert.ok(html.includes(label), label);
   }
-  assert.ok(!/상금|만원/.test(html));
+  assert.doesNotMatch(renderToStaticMarkup(<ActivitiesSection items={activities.filter(item => item.kind === '수상')} />), /상금|만원/);
   const cards = html.split('</article>');
   assert.deepEqual(cards.slice(0, 4).map(card => card.match(/<h3[^>]*>([^<]+)/)?.[1]), [
     '명지대학교 AI 창의적 아이디어 해커톤', 'AI 리터러시 경진대회', '학생설계전공 공모전', '해외탐방',
@@ -40,6 +40,10 @@ test('academy experience distinguishes future end date and military leave withou
 test('search and classification combine and find role, keywords and details', () => {
   assert.deepEqual(filterActivities(activities, '실무', 'codex').map(item => item.id), ['j-english-ax']);
   assert.equal(filterActivities(activities, '수상', '').length, 3);
+  assert.deepEqual(filterActivities(activities, '선발', 'KT&G'), [scholarshipActivity]);
+  const scholarship = renderToStaticMarkup(<ActivitiesSection items={upgradeActivities([], 7)} />);
+  for (const label of ['장학 활동', '2026.09.16 선발', '300만 원', '4.50/4.50']) assert.ok(scholarship.includes(label), label);
+  assert.doesNotMatch(scholarship, /1,030|원금잔액|일반상환학자금|취업후상환학자금/);
   assert.equal(filterActivities(activities, '수상', 'Codex').length, 0);
   assert.equal(filterActivities(activities, '전체', '존재하지않는활동').length, 0);
   assert.equal(filterActivities(activities, '전체', '  워크스페이스  ').length, 1);
@@ -63,7 +67,7 @@ test('source-backed activity cards have a substantive summary and preserve propo
   assert.equal(proposal.outcome, '1차 심사 탈락');
   assert.ok(proposal.note?.includes('제안 목표'));
   assert.ok(!proposal.note?.includes('010-2701') && !proposal.note?.includes('@naver.com'));
-  assert.equal(upgradeActivities([], 2).length, 0, 'a deleted academy record must stay deleted during a later content upgrade');
+  assert.deepEqual(upgradeActivities([], 2).map(item => item.id), [scholarshipActivity.id], 'a deleted academy record must stay deleted during a later content upgrade');
 });
 
 
@@ -78,7 +82,7 @@ test('competition revision separates planning from implementation and keeps stat
   assert.equal(upgradeActivities([{ ...ai, summary: '이전 요약', outcome: '1차 서류 합격' }], 3)[0].outcome, '우수상');
   const edited = { ...ai, status: '발표 완료' };
   assert.deepEqual(upgradeActivities([edited], ACTIVITIES_VERSION), [edited]);
-  assert.deepEqual(upgradeActivities([], 3), []);
+  assert.deepEqual(upgradeActivities([], 3).map(item => item.id), [scholarshipActivity.id]);
 });
 
 

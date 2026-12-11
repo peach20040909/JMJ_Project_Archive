@@ -15,6 +15,7 @@ const activityOrder = new Map([
   ['ai-literacy', 1],
   ['student-major', 2],
   ['overseas', 3],
+  ['ktng-scholarship-2026', 4],
 ]);
 
 export function filterActivities(items: PortfolioActivity[], kind: typeof kinds[number], search: string) {

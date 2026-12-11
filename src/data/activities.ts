@@ -15,7 +15,26 @@ export interface PortfolioActivity {
   demoUrl?: string;
 }
 
-export const ACTIVITIES_VERSION = 7;
+export const ACTIVITIES_VERSION = 8;
+
+export const scholarshipActivity: PortfolioActivity = {
+  "id": "ktng-scholarship-2026",
+  "title": "장학 활동",
+  "subtitle": "KT&G장학재단 2026 대학 상상장학사업",
+  "kind": "선발",
+  "outcome": "장학생 선발",
+  "summary": "직전 학기 평점 4.50/4.50을 기록하고 KT&G장학재단 대학 상상장학사업 B형 장학생으로 선발됐습니다.",
+  "period": "2026.09.16 선발",
+  "tags": [
+    "장학",
+    "학업 계획"
+  ],
+  "stages": [
+    "서류 심사",
+    "장학생 선발"
+  ],
+  "note": "당시 명지대학교 융합소프트웨어학부 데이터사이언스전공 2학년에 재학 중이었습니다. 학자금대출 원금 상환 부담을 줄여 학업을 이어가고, 금융권 IT 직무 또는 채용연계형 데이터 전문대학원 진학을 준비하고자 지원했습니다.\n\n• 지원 유형: B형(학자금대출 상환 지원)\n• 선발 규모: 전체 유형 합계 200명(유형별 100명 내외)\n• 선발 방식: 지원 동기, 학업 계획, 장학금 활용 계획 서류 심사\n• 장학금: 총 300만 원(10월·12월 각 150만 원 분할 지급)"
+};
 export const academyExperience: PortfolioActivity = {
   id: 'j-english-ax', title: '학원 업무 자동화', subtitle: '교육 현장의 반복 업무를 AI로 자동화한 AX 경험',
   kind: '실무', outcome: '재직 중 · AX',
@@ -32,7 +51,9 @@ const legacyHackathonNote = "위치 기반 AI 타임캡슐 서비스 고리(Go:R
 // Add the academy once, then enrich older records without restoring intentionally deleted entries.
 export function upgradeActivities(items: PortfolioActivity[], version = 0): PortfolioActivity[] {
   if (version >= ACTIVITIES_VERSION) return items;
-  const existing = version < 2 && !items.some(item => item.id === academyExperience.id) ? [...items, academyExperience] : items;
+  const existing = [...items];
+  if (version < 2 && !existing.some(item => item.id === academyExperience.id)) existing.push(academyExperience);
+  if (!existing.some(item => item.id === scholarshipActivity.id)) existing.push(scholarshipActivity);
   return existing.map(saved => {
     const current = activities.find(activity => activity.id === saved.id);
     if (!current) return saved;
@@ -70,6 +91,7 @@ export function upgradeActivities(items: PortfolioActivity[], version = 0): Port
 // Confirmed by the portfolio owner on 2026-11-14. Omit unknown dates and roles.
 export const activities: PortfolioActivity[] = [
   academyExperience,
+  scholarshipActivity,
   {
     githubUrl: 'https://github.com/peach20040909/GoRe', demoUrl: 'https://go-re.vercel.app/',
     id: 'hackathon', title: '명지대학교 AI 창의적 아이디어 해커톤',
