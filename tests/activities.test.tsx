@@ -43,7 +43,7 @@ test('search and classification combine and find role, keywords and details', ()
   assert.deepEqual(filterActivities(activities, '선발', 'KT&G'), [scholarshipActivity]);
   const scholarship = renderToStaticMarkup(<ActivitiesSection items={upgradeActivities([], 7)} />);
   for (const label of ['장학 활동', '2026.09.16 선발', '300만 원', '4.50/4.50']) assert.ok(scholarship.includes(label), label);
-  assert.doesNotMatch(scholarship, /1,030|원금잔액|일반상환학자금|취업후상환학자금/);
+  assert.doesNotMatch(scholarship, /1,030|원금잔액|대출|상환|B형/);
   assert.equal(filterActivities(activities, '수상', 'Codex').length, 0);
   assert.equal(filterActivities(activities, '전체', '존재하지않는활동').length, 0);
   assert.equal(filterActivities(activities, '전체', '  워크스페이스  ').length, 1);
@@ -56,6 +56,9 @@ test('archive upgrade preserves existing edits, adds academy once and respects l
   assert.equal(upgraded.filter(item => item.id === academyExperience.id).length, 1);
   assert.equal(upgradeActivities(upgraded).length, upgraded.length);
   assert.deepEqual(upgradeActivities([], ACTIVITIES_VERSION), []);
+  assert.deepEqual(upgradeActivities([], 8), [], 'a deleted scholarship card must stay deleted');
+  const [revisedScholarship] = upgradeActivities([{ ...scholarshipActivity, summary: 'B형 장학생으로 선발', note: '학자금대출 상환 지원' }], 8);
+  assert.deepEqual(revisedScholarship, scholarshipActivity);
 });
 
 test('source-backed activity cards have a substantive summary and preserve proposal status', () => {
