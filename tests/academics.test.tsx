@@ -35,8 +35,8 @@ test('pass-only and failed courses do not inflate GPA or earned credits', () => 
 
 test('grades screen publishes academic results without private transcript identifiers', () => {
   const html = renderToStaticMarkup(<GradesSection />);
-  for (const label of ['전체 평점', '전공 평점', '취득 학점', '4.31', '4.33', '75', '2026.09.22', '회귀분석', '알고리즘', '채플', '확정 성적', '4.41', '계절학기']) assert.ok(html.includes(label), label);
-  assert.ok(!/잠정|확정 전|분류 미확인|60231223|2004년|문서확인번호|XD0A/.test(html));
+  for (const label of ['전체 평점', '전공 평점', '취득 학점', '4.31', '4.33', '75', '회귀분석', '알고리즘', '채플', '4.41', '계절학기']) assert.ok(html.includes(label), label);
+  assert.ok(!/성적증명서|확정 성적|잠정|확정 전|분류 미확인|60231223|2004년|문서확인번호|XD0A/.test(html));
 });
 
 test('AI additions are idempotent and preserve intentional deletions after migration', () => {

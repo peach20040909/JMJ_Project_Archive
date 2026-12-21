@@ -1,6 +1,6 @@
 import React, { useId, useState } from 'react';
 import { GraduationCap } from 'lucide-react';
-import { academicTerms, academicSummary, majorSummary, allCourses, summarizeCourses, isMajor, formatGpa, transcriptDate } from '../data/academics';
+import { academicTerms, academicSummary, majorSummary, allCourses, summarizeCourses, isMajor, formatGpa } from '../data/academics';
 
 export function GradesSection() {
   const [selectedId, setSelectedId] = useState(academicTerms[academicTerms.length - 1].id);
@@ -16,7 +16,7 @@ export function GradesSection() {
   const overallLine = academicTerms.map((item, index) => `${x(index)},${y(summarizeCourses(item.courses).gpa!)}`).join(' ');
   const majorLine = academicTerms.flatMap((item, index) => { const gpa = summarizeCourses(item.courses.filter(isMajor)).gpa; return gpa === null ? [] : [`${x(index)},${y(gpa)}`]; }).join(' ');
   return <section id="grades" aria-labelledby={headingId} className="space-y-5 py-6 scroll-mt-28">
-    <div className="space-y-2"><h2 id={headingId} className="flex items-center gap-2 text-xl font-bold text-zinc-900"><GraduationCap aria-hidden="true" className="h-5 w-5 text-indigo-600" />성적</h2><p className="text-sm leading-relaxed text-zinc-500">성적증명서({transcriptDate} 발급)와 2026학년도 2학기 확정 성적을 반영했습니다.</p></div>
+    <h2 id={headingId} className="flex items-center gap-2 text-xl font-bold text-zinc-900"><GraduationCap aria-hidden="true" className="h-5 w-5 text-indigo-600" />성적</h2>
     <div className="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6">
       <dl className="grid grid-cols-3 gap-3 border-b border-zinc-100 pb-6">
         {[{label:'전체 평점',value:formatGpa(academicSummary.gpa),unit:'/ 4.50'}, {label:'전공 평점',value:formatGpa(majorSummary.gpa),unit:'/ 4.50'}, {label:'취득 학점',value:academicSummary.credits,unit:'학점'}].map(item => <div key={item.label}><dt className="text-xs text-zinc-500 sm:text-sm">{item.label}</dt><dd className="mt-2 text-2xl font-bold tracking-tight text-indigo-600 sm:text-3xl">{item.value}<span className="ml-1 block text-xs font-normal text-zinc-500 sm:inline">{item.unit}</span></dd></div>)}
