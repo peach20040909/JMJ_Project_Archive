@@ -7,7 +7,7 @@ export const initialProfile: UserProfile = {
   "university": "명지대학교",
   "department": "융합소프트웨어학부",
   "currentSemester": "2학년 2학기",
-  "gpa": "4.27 / 4.50",
+  "gpa": "4.31 / 4.50 (잠정)",
   "targetRole": "AI 서비스 개발 · 문제 정의 · 결과 검증",
   "email": "a01027010769@gmail.com",
   "githubUrl": "https://github.com/peach20040909",
@@ -33,6 +33,7 @@ export function upgradeProfile(profile: UserProfile): UserProfile {
   const useNewBio = !bio || previousProfileBios.has(bio);
   return {
     ...profile,
+    gpa: !profile.gpa || ['4.18 / 4.50', '4.27 / 4.50'].includes(profile.gpa) ? initialProfile.gpa : profile.gpa,
     bio: useNewBio ? initialProfile.bio : profile.bio,
     targetRole: useNewBio && (!profile.targetRole || ["Software Development · Data · IT", "Fullstack & Backend Software Engineer", "AI 서비스 개발 · 업무 자동화 · AI 출력 검증"].includes(profile.targetRole))
       ? initialProfile.targetRole

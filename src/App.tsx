@@ -75,7 +75,7 @@ export default function App() {
       try {
         const parsed = JSON.parse(saved);
         if (parsed.gpa === '4.18 / 4.50' || !parsed.gpa) {
-          parsed.gpa = '4.27 / 4.50';
+          parsed.gpa = initialProfile.gpa;
         }
         if (parsed.blogUrl === 'https://velog.io/@minjun_dev') parsed.blogUrl = initialProfile.blogUrl;
         // Remove '(예정 / 진행 중)' or '(2026 Fall)' suffixes to keep pure semester name

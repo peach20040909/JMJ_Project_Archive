@@ -7,15 +7,18 @@ import { GradesSection } from '../src/components/GradesSection';
 import { aiSkills, upgradeAiSkills, AI_SKILLS_VERSION } from '../src/data/aiSkills';
 
 test('transcribed course totals reconcile to the issued transcript including seasonal and pass credits', () => {
-  assert.equal(allCourses.length, 24);
-  assert.equal(academicTerms.length, 5);
-  assert.equal(academicSummary.credits, 58);
-  assert.equal(academicSummary.gradedCredits, 55);
-  assert.equal(academicSummary.totalPoints, 235);
-  assert.equal(formatGpa(academicSummary.gpa), '4.27');
+  assert.equal(allCourses.length, 31);
+  assert.equal(academicTerms.length, 6);
+  assert.equal(academicSummary.credits, 75);
+  assert.equal(academicSummary.gradedCredits, 72);
+  assert.equal(academicSummary.totalPoints, 310);
+  const chapel = academicTerms.find(term => term.id === '2026-2')?.courses.find(course => course.name === '채플');
+  assert.equal(chapel?.grade, 'P');
+  assert.equal(chapel?.credits, 0);
+  assert.equal(formatGpa(academicSummary.gpa), '4.31');
   assert.equal(formatGpa(majorSummary.gpa), '4.30');
   assert.equal(majorSummary.credits, 15);
-  assert.deepEqual(academicTerms.map(term => formatGpa(summarizeCourses(term.courses).gpa)), ['4.21', '4.06', '4.50', '4.50', '4.50']);
+  assert.deepEqual(academicTerms.map(term => formatGpa(summarizeCourses(term.courses).gpa)), ['4.21', '4.06', '4.50', '4.50', '4.50', '4.41']);
 });
 
 test('pass-only and failed courses do not inflate GPA or earned credits', () => {
@@ -27,7 +30,7 @@ test('pass-only and failed courses do not inflate GPA or earned credits', () => 
 
 test('grades screen publishes academic results without private transcript identifiers', () => {
   const html = renderToStaticMarkup(<GradesSection />);
-  for (const label of ['전체 평점', '전공 평점', '취득 학점', '4.27', '4.30', '58', '2026.09.22', '자료구조', '계절학기']) assert.ok(html.includes(label), label);
+  for (const label of ['전체 평점', '전공 평점', '취득 학점', '4.31', '4.30', '75', '2026.09.22', '회귀분석', '알고리즘', '채플', '확정 전', '4.41', '계절학기']) assert.ok(html.includes(label), label);
   assert.ok(!/60231223|2004년|문서확인번호|XD0A/.test(html));
 });
 
